@@ -2321,20 +2321,7 @@ html[data-theme="light"] .button-link.primary:hover {
 .subsection h3,
 .event-section h3,
 .cv-group h3 {
-    position: relative;
-    padding-left: 0.9rem;
-}
-
-.subsection h3::before,
-.event-section h3::before,
-.cv-group h3::before {
-    content: "";
-    position: absolute;
-    top: 0.18em;
-    bottom: 0.18em;
-    left: 0;
-    width: 2px;
-    background: var(--world-accent);
+    padding-left: 0;
 }
 
 .profile-links {
