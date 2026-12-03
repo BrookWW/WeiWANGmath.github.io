@@ -2462,6 +2462,77 @@ html[data-theme="light"] .button-link.primary:hover {
     margin-top: 0.35rem;
 }
 
+
+#research-page .research-topics {
+    color: var(--ink-soft);
+    font-size: 1rem;
+    line-height: 1.75;
+}
+
+#research-page .research-topics p {
+    margin: 0 0 0.55rem;
+}
+
+#research-page .research-topics p:last-child {
+    margin-bottom: 0;
+}
+
+#research-page .research-topics strong {
+    color: var(--ink);
+    font-weight: 600;
+}
+
+#research-page .paper-link-hint {
+    margin: -0.35rem 0 1rem;
+    color: var(--muted);
+    font-size: 0.9rem;
+    line-height: 1.6;
+}
+
+#research-page .paper-title a {
+    color: inherit;
+    text-decoration: underline;
+    text-decoration-color: rgba(var(--world-rgb), 0.42);
+    text-decoration-thickness: 1px;
+    text-underline-offset: 0.2em;
+}
+
+#research-page .paper-title a:hover {
+    color: var(--world-accent);
+    text-decoration-color: currentColor;
+}
+
+#research-page .paper-meta {
+    font-size: 0.94rem;
+}
+
+#research-page .paper-links {
+    display: inline;
+    margin: 0 0 0 0.45em;
+}
+
+#research-page .paper-meta .paper-links a {
+    display: inline;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    border-radius: 0;
+    background: none;
+    font-size: inherit;
+    font-weight: 500;
+    line-height: inherit;
+    vertical-align: baseline;
+    white-space: nowrap;
+    text-decoration: underline;
+    text-underline-offset: 0.18em;
+}
+
+#research-page .paper-title a:focus-visible,
+#research-page .paper-links a:focus-visible {
+    outline: 2px solid var(--world-accent);
+    outline-offset: 3px;
+}
+
 .cv-entry {
     position: relative;
     padding: 1.25rem 0 1.25rem 1.25rem;
