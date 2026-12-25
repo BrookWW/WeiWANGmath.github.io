@@ -18,6 +18,7 @@ PROJECT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(PROJECT / "scripts"))
 
 import build_blog
+import build_site
 import check_generated
 import check_site
 
@@ -243,6 +244,28 @@ class BlogNavigationTests(unittest.TestCase):
                 source = next(attrs["data-search-source"] for _, attrs in controls
                               if "data-search-source" in attrs)
                 self.assertEqual(urljoin(page_url, source), BASE_URL + "index.html")
+
+
+class AcademicHomepageTests(unittest.TestCase):
+    def test_highlights_keep_the_full_citation_without_copying_paper_ids(self):
+        citation = ('<div class="paper-title"><a href="https://arxiv.org/abs/2411.16048">'
+                    '<math><mi>W</mi></math> estimate</a></div><div>Journal and authors</div>')
+        research = f'<ol><li>Other paper</li><li id="paper-2411.16048" data-featured>{citation}</li></ol>'
+        self.assertEqual(build_site.highlights(research), f'<li>{citation}</li>')
+
+    def test_homepage_uses_only_featured_papers_in_research_order(self):
+        research = ('<li id="paper-a" data-featured>First</li><li>Other</li>'
+                    '<li id="paper-b" data-featured>Second</li>')
+        self.assertEqual(build_site.highlights(research), "<li>First</li>\n<li>Second</li>")
+
+    def test_navigation_has_one_current_section_at_each_depth(self):
+        for root, blog_home, current in (("", "blog/", "Home"), ("../", "./", "Blog"),
+                                         ("../../", "../", "Blog")):
+            header = build_blog.header(root, blog_home)
+            self.assertEqual(header.count('aria-current="page"'), 1)
+            self.assertIn(f'aria-current="page">{current}</a>', header)
+            self.assertIn(f'href="{root}#research"', header)
+            self.assertIn(f'data-search-source="{root}index.html"', header)
 
 
 class MathMarkup(HTMLParser):

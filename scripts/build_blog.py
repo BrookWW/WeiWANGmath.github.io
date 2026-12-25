@@ -27,7 +27,7 @@ except ImportError as error:
 ROOT = Path(__file__).resolve().parents[1]
 BLOG = ROOT / "blog"
 BASE_URL = "https://brookww.github.io/WeiWANGmath.github.io/"
-ASSET_VERSION = "20261028-nav-search"
+ASSET_VERSION = "academic-blue-3"
 
 
 class TextContent(HTMLParser):
@@ -205,7 +205,7 @@ def inline_diagrams(source: str) -> str:
         original = resource.with_suffix(".html")
         original.write_text(f'''<!DOCTYPE html>
 <html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>{title} | Wei Wang</title><link rel="stylesheet" href="../../vendor/katex/katex.min.css"><link rel="stylesheet" href="../../css/blog.css?v={ASSET_VERSION}"></head>
+<title>{title} | Wei Wang</title><link rel="stylesheet" href="../../vendor/katex/katex.min.css"><link rel="stylesheet" href="../../css/site.css?v={ASSET_VERSION}"><link rel="stylesheet" href="../../css/blog.css?v={ASSET_VERSION}"></head>
 <body class="diagram-page"><main><a class="diagram-return" href="../../../blog/{resource.parent.name}/">← Back to article</a>{protected}</main></body></html>''', encoding="utf-8")
         return f'<a class="figure-link" href="{match["href"][:-4]}.html" target="_blank" rel="noopener" aria-label="Enlarge diagram: {text(html.unescape(title))}">{protected}</a>'
 
@@ -218,11 +218,12 @@ def long_date(value: str) -> str:
 
 
 def header(root: str, blog_home: str) -> str:
-    links = [("Home", "#home"), ("CV", "#cv"), ("Research", "#research"),
-             ("Blog", None), ("Teaching", "#teaching"), ("Talks", "#talks"), ("Notes", "#notes")]
+    current = "Blog" if root else "Home"
+    links = [("Home", "#home"), ("Research", "#research"), ("Teaching", "#teaching"),
+             ("Talks", "#talks"), ("Notes", "#notes"), ("Blog", None), ("CV", "#cv")]
     nav = "\n".join(
-        f'<a class="nav-link{" active" if target is None else ""}" href="{blog_home if target is None else root + target}"'
-        + (' aria-current="page"' if target is None else "")
+        f'<a class="nav-link" href="{blog_home if target is None else root + target}"'
+        + (' aria-current="page"' if label == current else "")
         + f'>{label}</a>' for label, target in links
     )
     return f'''<a class="skip-link" href="#main-content">Skip to content</a>
@@ -231,16 +232,17 @@ def header(root: str, blog_home: str) -> str:
   <div class="blog-shell header-inner">
     <a class="brand" href="{root}#home" aria-label="Wei Wang, academic homepage">Wei Wang</a>
     <div class="header-actions">
+      <nav class="blog-nav" id="blog-nav" aria-label="Main navigation">{nav}</nav>
       <div class="blog-search-area js-only" data-search-source="{root}index.html">
         <button id="blog-search-toggle" class="icon-button" type="button" aria-label="Open search" aria-expanded="false" aria-controls="blog-search-shell"><svg class="nav-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"></circle><path d="m16 16 5 5"></path></svg></button>
         <div class="blog-search-shell" id="blog-search-shell">
           <svg class="nav-icon blog-search-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"></circle><path d="m16 16 5 5"></path></svg>
-          <input type="search" id="blog-site-search" placeholder="Search the site" autocomplete="off" spellcheck="false" aria-label="Search the site" role="combobox" aria-autocomplete="list" aria-controls="blog-search-results" aria-expanded="false">
+          <input type="search" id="blog-site-search" placeholder="Search papers, talks, notes and posts…" autocomplete="off" spellcheck="false" aria-label="Search the site" role="combobox" aria-autocomplete="list" aria-controls="blog-search-results" aria-expanded="false">
+          <kbd aria-hidden="true">esc</kbd>
           <div class="blog-search-results" id="blog-search-results" role="listbox" aria-label="Search results"></div>
           <div class="sr-only" id="blog-search-status" role="status" aria-live="polite"></div>
         </div>
       </div>
-      <nav class="blog-nav" id="blog-nav" aria-label="Main navigation">{nav}</nav>
       <button id="blog-theme-toggle" class="icon-button" type="button" aria-label="Switch to day mode">
         <svg class="nav-icon theme-icon-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2m0 16v2M2 12h2m16 0h2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42"></path></svg>
         <svg class="nav-icon theme-icon-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.9 13.1A9 9 0 0 1 10.9 3.1a9 9 0 1 0 10 10Z"></path></svg>
@@ -253,42 +255,46 @@ def header(root: str, blog_home: str) -> str:
 
 def page(title: str, description: str, canonical: str, root: str, blog_home: str,
          body: str, kind: str, structured: dict | None = None) -> str:
+    article_assets = ""
+    article_script = ""
+    if kind != "academic":
+        article_script = f'<script src="{root}assets/js/blog.js?v={ASSET_VERSION}" defer></script>'
+        article_assets = f'''  <link rel="stylesheet" href="{root}assets/vendor/katex/katex.min.css">
+  <link rel="stylesheet" href="{root}assets/css/blog.css?v={ASSET_VERSION}">'''
     structured_script = ""
     if structured:
         structured_script = '<script type="application/ld+json">' + json.dumps(structured, ensure_ascii=False).replace("<", "\\u003c") + "</script>"
     return f'''<!DOCTYPE html>
-<html lang="en" data-theme="dark">
+<html lang="en" data-theme="light">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="{text(description)}">
-  <meta name="theme-color" content="#020912">
-  <title>{text(title)} | Wei Wang</title>
+  <meta name="theme-color" content="#ffffff">
+  <title>{text(title)}{"" if kind == "academic" else " | Wei Wang"}</title>
   <link rel="canonical" href="{canonical}">
   <meta property="og:type" content="{'article' if kind == 'blog-article' else 'website'}">
   <meta property="og:title" content="{text(title)}">
   <meta property="og:description" content="{text(description)}">
   <meta property="og:url" content="{canonical}">
-  <meta property="og:site_name" content="Wei Wang · AI &amp; Mathematics">
+  <meta property="og:site_name" content="Wei Wang · Mathematics">
   <meta name="twitter:card" content="summary">
-  <link rel="icon" href="{root}assets/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="{root}assets/favicon.svg?v={ASSET_VERSION}" type="image/svg+xml">
   <link rel="alternate" type="application/rss+xml" title="Wei Wang — Blog" href="{blog_home}feed.xml">
-  <script>(()=>{{let theme='dark';try{{theme=localStorage.getItem('theme')==='light'?'light':'dark';}}catch(error){{}}document.documentElement.dataset.theme=theme;document.querySelector('meta[name="theme-color"]').content=theme==='dark'?'#020912':'#eaf6fa';}})();</script>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Source+Serif+4:opsz,wght@8..60,400;8..60,600;8..60,700&amp;display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="{root}assets/vendor/katex/katex.min.css">
-  <link rel="stylesheet" href="{root}assets/css/blog.css?v={ASSET_VERSION}">
-  {structured_script}
+  <script>try {{ if (localStorage.getItem("theme")==="dark") document.documentElement.dataset.theme="dark"; }} catch (_) {{}}</script>
+  <link rel="stylesheet" href="{root}assets/css/site.css?v={ASSET_VERSION}">
+{article_assets}
+{structured_script}
 </head>
 <body class="{kind}">
 {header(root, blog_home)}
 {body}
 <footer class="blog-footer">
-  <div class="blog-shell"><p>© {max(date.fromisoformat(post['date']).year for post in read_posts())} Wei Wang <span>Mathematics &amp; formalization</span></p>
-  <nav aria-label="Footer"><a href="{root}#home">Academic homepage</a><a href="{blog_home}feed.xml">RSS</a><a href="https://github.com/BrookWW">GitHub</a><a href="mailto:wwmath166@outlook.com">Contact</a></nav></div>
+  <div class="blog-shell"><p>© {max(date.fromisoformat(post['date']).year for post in read_posts())} Wei Wang</p>
+  <nav aria-label="Footer"><a href="{root}#home">Home</a><a href="{root}#cv">CV</a><a href="https://orcid.org/0000-0002-7483-4310">ORCID</a><a href="{blog_home}feed.xml">RSS</a><a href="https://github.com/BrookWW">GitHub</a><a href="mailto:wwmath166@outlook.com">Contact</a></nav></div>
 </footer>
-<script src="{root}assets/js/blog.js?v={ASSET_VERSION}" defer></script>
+<script src="{root}assets/js/site.js?v={ASSET_VERSION}" defer></script>
+{article_script}
 </body>
 </html>
 '''
@@ -297,13 +303,13 @@ def page(title: str, description: str, canonical: str, root: str, blog_home: str
 def render_listing(posts: list[dict]) -> str:
     cards = []
     tags = sorted({tag for post in posts for tag in post["tags"]})
-    for number, post in enumerate(posts, start=1):
+    for post in posts:
         search = " ".join([post["title"], post["summary"], post["body_text"], *post["tags"]])
         tag_markup = "".join(f"<span>{text(tag)}</span>" for tag in post["tags"])
         cards.append(f'''<article class="post-card" data-search="{text(search)}" data-tags="{text(json.dumps(post['tags']))}">
   <a class="post-card-link" href="{post['slug']}/">
     <div class="post-content">
-      <div class="post-kicker"><span>{number:02d} / {text(post['category'])}</span><time datetime="{post['date']}">{long_date(post['date'])}</time></div>
+      <div class="post-kicker"><span>{text(post["category"])}</span><time datetime="{post['date']}">{long_date(post['date'])}</time></div>
       <h2 class="post-title">{text(post['title'])}</h2>
       <p class="post-summary">{text(post['summary'])}</p>
       <div class="post-tags">{tag_markup}</div>
@@ -316,9 +322,8 @@ def render_listing(posts: list[dict]) -> str:
     singular = "article" if len(posts) == 1 else "articles"
     body = f'''<main class="blog-shell" id="main-content">
   <section class="blog-hero" aria-labelledby="blog-title">
-    <p class="blog-eyebrow">Field notes / AI &amp; Mathematics</p>
-    <h1 id="blog-title">Thinking through<br><em>proofs &amp; programs.</em></h1>
-    <p class="blog-intro">Notes on mathematical ideas, formalization, and working with AI. The results, the choices behind them, and the details that make a proof work.</p>
+    <h1 id="blog-title">Blog</h1>
+    <p class="blog-intro">Research notes on geometric analysis, formal proofs in Lean and AI for mathematics.</p>
   </section>
   <div class="blog-toolbar js-only">
     <div class="blog-search"><label for="blog-search">Search articles</label><input id="blog-search" type="search" placeholder="Search ideas, results, or tools…" autocomplete="off"></div>
@@ -327,7 +332,7 @@ def render_listing(posts: list[dict]) -> str:
   <div class="listing-heading"><p>Latest writing</p><span id="blog-result-count" role="status" aria-live="polite">{len(posts)} {singular}</span></div>
   <div class="post-list">{''.join(cards)}</div>
   <div id="blog-empty" class="blog-empty" hidden><h2>No matching articles</h2><p>Try a shorter phrase or choose another topic.</p></div>
-  <div class="blog-endnote"><span aria-hidden="true">∴</span><p>Long-form explanations, with the mathematics and source material close at hand.</p><a href="feed.xml">Follow by RSS <span aria-hidden="true">↗</span></a></div>
+  <div class="blog-endnote"><a href="feed.xml">Follow by RSS <span aria-hidden="true">↗</span></a></div>
 </main>'''
     return page("Blog", "Research notes on AI for mathematics, Lean, and geometric analysis by Wei Wang.", BASE_URL + "blog/", "../", "./", body, "blog-index")
 

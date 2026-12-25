@@ -1,27 +1,25 @@
 <!DOCTYPE html>
-<html lang="en" data-theme="dark">
+<html lang="en" data-theme="light">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="From Evans&#x27;s sphere theorem to general targets: the Rivière–Struwe proof in Lean, and exact rational bounds for the small-energy threshold and Hölder estimate.">
-  <meta name="theme-color" content="#020912">
+  <meta name="theme-color" content="#ffffff">
   <title>Beyond minimizers: stationary harmonic maps and computable regularity constants | Wei Wang</title>
   <link rel="canonical" href="https://brookww.github.io/WeiWANGmath.github.io/blog/stationary-harmonic-maps-in-lean/">
   <meta property="og:type" content="article">
   <meta property="og:title" content="Beyond minimizers: stationary harmonic maps and computable regularity constants">
   <meta property="og:description" content="From Evans&#x27;s sphere theorem to general targets: the Rivière–Struwe proof in Lean, and exact rational bounds for the small-energy threshold and Hölder estimate.">
   <meta property="og:url" content="https://brookww.github.io/WeiWANGmath.github.io/blog/stationary-harmonic-maps-in-lean/">
-  <meta property="og:site_name" content="Wei Wang · AI &amp; Mathematics">
+  <meta property="og:site_name" content="Wei Wang · Mathematics">
   <meta name="twitter:card" content="summary">
-  <link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="../../assets/favicon.svg?v=academic-blue-3" type="image/svg+xml">
   <link rel="alternate" type="application/rss+xml" title="Wei Wang — Blog" href="../feed.xml">
-  <script>(()=>{let theme='dark';try{theme=localStorage.getItem('theme')==='light'?'light':'dark';}catch(error){}document.documentElement.dataset.theme=theme;document.querySelector('meta[name="theme-color"]').content=theme==='dark'?'#020912':'#eaf6fa';})();</script>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Source+Serif+4:opsz,wght@8..60,400;8..60,600;8..60,700&amp;display=swap" rel="stylesheet">
+  <script>try { if (localStorage.getItem("theme")==="dark") document.documentElement.dataset.theme="dark"; } catch (_) {}</script>
+  <link rel="stylesheet" href="../../assets/css/site.css?v=academic-blue-3">
   <link rel="stylesheet" href="../../assets/vendor/katex/katex.min.css">
-  <link rel="stylesheet" href="../../assets/css/blog.css?v=20261028-nav-search">
-  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "Beyond minimizers: stationary harmonic maps and computable regularity constants", "description": "From Evans's sphere theorem to general targets: the Rivière–Struwe proof in Lean, and exact rational bounds for the small-energy threshold and Hölder estimate.", "author": {"@type": "Person", "name": "Wei Wang", "url": "https://brookww.github.io/WeiWANGmath.github.io/"}, "datePublished": "2026-10-27", "dateModified": "2026-10-27", "inLanguage": "en", "mainEntityOfPage": "https://brookww.github.io/WeiWANGmath.github.io/blog/stationary-harmonic-maps-in-lean/", "keywords": "AI4Math, Lean, Geometric analysis"}</script>
+  <link rel="stylesheet" href="../../assets/css/blog.css?v=academic-blue-3">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "Beyond minimizers: stationary harmonic maps and computable regularity constants", "description": "From Evans's sphere theorem to general targets: the Rivière–Struwe proof in Lean, and exact rational bounds for the small-energy threshold and Hölder estimate.", "author": {"@type": "Person", "name": "Wei Wang", "url": "https://brookww.github.io/WeiWANGmath.github.io/"}, "datePublished": "2026-10-27", "dateModified": "2026-10-27", "inLanguage": "en", "mainEntityOfPage": "https://brookww.github.io/WeiWANGmath.github.io/blog/stationary-harmonic-maps-in-lean/", "keywords": "AI4Math, Lean, Geometric analysis"}</script>
 </head>
 <body class="blog-article">
 <a class="skip-link" href="#main-content">Skip to content</a>
@@ -30,22 +28,23 @@
   <div class="blog-shell header-inner">
     <a class="brand" href="../../#home" aria-label="Wei Wang, academic homepage">Wei Wang</a>
     <div class="header-actions">
+      <nav class="blog-nav" id="blog-nav" aria-label="Main navigation"><a class="nav-link" href="../../#home">Home</a>
+<a class="nav-link" href="../../#research">Research</a>
+<a class="nav-link" href="../../#teaching">Teaching</a>
+<a class="nav-link" href="../../#talks">Talks</a>
+<a class="nav-link" href="../../#notes">Notes</a>
+<a class="nav-link" href="../" aria-current="page">Blog</a>
+<a class="nav-link" href="../../#cv">CV</a></nav>
       <div class="blog-search-area js-only" data-search-source="../../index.html">
         <button id="blog-search-toggle" class="icon-button" type="button" aria-label="Open search" aria-expanded="false" aria-controls="blog-search-shell"><svg class="nav-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"></circle><path d="m16 16 5 5"></path></svg></button>
         <div class="blog-search-shell" id="blog-search-shell">
           <svg class="nav-icon blog-search-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"></circle><path d="m16 16 5 5"></path></svg>
-          <input type="search" id="blog-site-search" placeholder="Search the site" autocomplete="off" spellcheck="false" aria-label="Search the site" role="combobox" aria-autocomplete="list" aria-controls="blog-search-results" aria-expanded="false">
+          <input type="search" id="blog-site-search" placeholder="Search papers, talks, notes and posts…" autocomplete="off" spellcheck="false" aria-label="Search the site" role="combobox" aria-autocomplete="list" aria-controls="blog-search-results" aria-expanded="false">
+          <kbd aria-hidden="true">esc</kbd>
           <div class="blog-search-results" id="blog-search-results" role="listbox" aria-label="Search results"></div>
           <div class="sr-only" id="blog-search-status" role="status" aria-live="polite"></div>
         </div>
       </div>
-      <nav class="blog-nav" id="blog-nav" aria-label="Main navigation"><a class="nav-link" href="../../#home">Home</a>
-<a class="nav-link" href="../../#cv">CV</a>
-<a class="nav-link" href="../../#research">Research</a>
-<a class="nav-link active" href="../" aria-current="page">Blog</a>
-<a class="nav-link" href="../../#teaching">Teaching</a>
-<a class="nav-link" href="../../#talks">Talks</a>
-<a class="nav-link" href="../../#notes">Notes</a></nav>
       <button id="blog-theme-toggle" class="icon-button" type="button" aria-label="Switch to day mode">
         <svg class="nav-icon theme-icon-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2m0 16v2M2 12h2m16 0h2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42"></path></svg>
         <svg class="nav-icon theme-icon-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.9 13.1A9 9 0 0 1 10.9 3.1a9 9 0 1 0 10 10Z"></path></svg>
@@ -425,9 +424,10 @@ public import StationaryHarmonicMaps
   <nav class="article-bottom-nav" aria-label="Article navigation"><a href="../">← All articles</a><a href="#main-content">Back to top ↑</a></nav>
 </main>
 <footer class="blog-footer">
-  <div class="blog-shell"><p>© 2026 Wei Wang <span>Mathematics &amp; formalization</span></p>
-  <nav aria-label="Footer"><a href="../../#home">Academic homepage</a><a href="../feed.xml">RSS</a><a href="https://github.com/BrookWW">GitHub</a><a href="mailto:wwmath166@outlook.com">Contact</a></nav></div>
+  <div class="blog-shell"><p>© 2026 Wei Wang</p>
+  <nav aria-label="Footer"><a href="../../#home">Home</a><a href="../../#cv">CV</a><a href="https://orcid.org/0000-0002-7483-4310">ORCID</a><a href="../feed.xml">RSS</a><a href="https://github.com/BrookWW">GitHub</a><a href="mailto:wwmath166@outlook.com">Contact</a></nav></div>
 </footer>
-<script src="../../assets/js/blog.js?v=20261028-nav-search" defer></script>
+<script src="../../assets/js/site.js?v=academic-blue-3" defer></script>
+<script src="../../assets/js/blog.js?v=academic-blue-3" defer></script>
 </body>
 </html>

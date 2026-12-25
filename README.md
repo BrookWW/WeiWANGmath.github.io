@@ -7,7 +7,7 @@ This repository contains Wei Wang's academic homepage and blog. The website entr
 ### File Structure
 
 - `index.html`: compiled static page, navigation bar, search interface, and footer.
-- `sections/home.html`: profile, CV link, academic profiles, and contact information.
+- `sections/home.html`: academic profile links, background, contact details and selected papers.
 - `sections/cv.html`: brief CV and full CV download link.
 - `sections/research.html`: research interests, collaborators, published papers, and preprints.
 - `sections/teaching.html`: teaching experience.
@@ -18,11 +18,10 @@ This repository contains Wei Wang's academic homepage and blog. The website entr
 - `blog/diagrams/<slug>/*.svg`: editable diagram sources, using LaTeX inside XHTML labels.
 - `blog/index.html` and `blog/<slug>/index.html`: generated blog listing and individual article pages.
 - `blog/feed.xml` and `blog/search-index.json`: generated RSS feed and blog search data.
-- `assets/css/site.css`: the main site's visual system and responsive layouts.
-- `assets/css/ocean.css`: the main site's blue-white daytime and blue-black nighttime ocean theme.
+- `assets/css/site.css` defines the shared typography, colors, navigation and responsive academic layouts.
 - `assets/css/blog.css`: independent, responsive blog and reading-page styles.
 - `assets/js/site.js`: page switching, search, navigation, and dark mode.
-- `assets/js/blog.js`: blog theme, mobile navigation, full-site navigation search, article search and tag filtering, reading progress, code copying, and diagram enlargement.
+- `assets/js/blog.js`: article search and tag filtering, reading progress, code copying, and diagram enlargement.
 - `assets/cv/`: the current full academic CV in PDF format.
 - `assets/teaching/`: local teaching notes, slides, answers, and solutions grouped by course.
 - `assets/notes/`: local notes and expository paper PDFs grouped by topic.
@@ -82,7 +81,7 @@ The workflow reuses the existing build and validation scripts to check rendered 
 
 This workflow has read-only repository permissions and does not deploy or change submitted files. GitHub Pages deployment is a separate process: a successful deployment does not imply that content validation passed. Content checks detect structural and rendering errors; they do not establish the truth of mathematical claims or check the current availability of external websites.
 
-Change `assets/css/site.css`, `assets/css/ocean.css`, or `assets/js/site.js` for main-site layout and behavior; change `assets/css/blog.css` or `assets/js/blog.js` for blog presentation and interactions. The main site and blog share the saved light/dark theme. Blog navigation search reads the compiled homepage and its embedded blog index, covering both homepage sections and published articles. The blog listing also has its own article search and tag filters. Blog content and links remain available without JavaScript.
+The homepage takes the publication entries marked with the `data-featured` attribute in `sections/research.html`. Use the arXiv identifier in each paper’s anchor, e.g. `id="paper-2411.16048"`, to keep direct links stable as the list grows. The shared header and footer come from `scripts/build_blog.py`. The main site and blog share the theme, mobile navigation and site search. Press `/` or `⌘/Ctrl + K` to search across sections and articles. The blog listing also supports tag filters and full-text article search. Blog articles and links remain available without JavaScript.
 
 The canonical public URL is:
 
@@ -97,7 +96,7 @@ https://brookww.github.io/WeiWANGmath.github.io/
 ### 文件结构
 
 - `index.html`：编译后的静态页面，包含导航栏、搜索界面和页脚。
-- `sections/home.html`：个人简介、CV 链接、学术主页链接和联系方式。
+- `sections/home.html`：学术主页链接、教育背景、联系方式、代表论文。
 - `sections/cv.html`：简版 CV 和完整 CV 下载链接。
 - `sections/research.html`：研究兴趣、合作者、已发表论文和预印本。
 - `sections/teaching.html`：教学经历。
@@ -108,11 +107,10 @@ https://brookww.github.io/WeiWANGmath.github.io/
 - `blog/diagrams/<slug>/*.svg`：可编辑的图示源文件，在 XHTML 标签中编写 LaTeX。
 - `blog/index.html` 和 `blog/<slug>/index.html`：生成后的博客列表页与独立文章页。
 - `blog/feed.xml` 和 `blog/search-index.json`：生成后的 RSS 订阅源与博客搜索数据。
-- `assets/css/site.css`：主站视觉系统和响应式布局。
-- `assets/css/ocean.css`：主站蓝白日间、蓝黑夜间的海洋主题。
+- `assets/css/site.css` 定义全站字体、配色、导航和各学术栏目在不同屏幕上的布局。
 - `assets/css/blog.css`：独立的博客列表、文章阅读页及响应式样式。
 - `assets/js/site.js`：页面切换、搜索、导航和深色模式。
-- `assets/js/blog.js`：博客主题、移动端导航、导航栏全站搜索、文章搜索与标签筛选、阅读进度、代码复制和图示放大。
+- `assets/js/blog.js`：文章搜索与标签筛选、阅读进度、代码复制和图示放大。
 - `assets/cv/`：当前完整版学术 CV PDF。
 - `assets/teaching/`：按课程分组保存本地讲义、课件、答案和习题解答。
 - `assets/notes/`：按主题分组保存本地 notes 和综述 PDF。
@@ -172,7 +170,7 @@ python3 scripts/check_generated.py
 
 该工作流只有仓库读取权限，不执行部署，也不修改提交。GitHub Pages 部署是独立流程；部署成功不能替代内容校验通过。内容检查能够发现结构与渲染错误，不验证数学结论的正确性，也不检查外部网站当前是否可用。
 
-主站布局与交互由 `assets/css/site.css`、`assets/css/ocean.css` 和 `assets/js/site.js` 维护；博客样式与交互由 `assets/css/blog.css` 和 `assets/js/blog.js` 维护。主站与博客共用已保存的明暗主题设置。博客导航搜索读取编译后的主页及其嵌入的博客索引，涵盖主页栏目与已发布文章；博客列表另有文章搜索和标签筛选。即使禁用 JavaScript，博客正文及链接仍然可用。
+首页展示 `sections/research.html` 中用 `data-featured` 属性标记的论文。论文条目的锚点沿用 arXiv 编号，如 `id="paper-2411.16048"`，以便新增论文后仍可通过原链接直达。`scripts/build_blog.py` 生成公共页眉和页脚。主站和博客共用明暗主题、移动端导航和站内搜索。按 `/` 或 `⌘/Ctrl + K` 可搜索各栏目和已发布文章。博客列表另有文章全文搜索和标签筛选。禁用 JavaScript 时仍可阅读博客正文和访问链接。
 
 当前规范公开地址是：
 
