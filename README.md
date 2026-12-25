@@ -10,7 +10,7 @@ This repository contains Wei Wang's academic homepage and blog. The website entr
 - `sections/home.html`: academic profile links, background, contact details and selected papers.
 - `sections/cv.html`: brief CV and full CV download link.
 - `sections/research.html`: research interests, collaborators, published papers, and preprints.
-- `sections/teaching.html`: teaching experience.
+- `sections/teaching.html`: courses and materials grouped by university. The table caption supplies the institution and role for each semester in site search.
 - `sections/talks.html`: conference talks, seminar talks, and posters.
 - `sections/notes.html`: notes and expository papers.
 - `blog/posts.json`: blog metadata, including titles, dates, summaries, tags, and Markdown source filenames.
@@ -99,7 +99,7 @@ https://brookww.github.io/WeiWANGmath.github.io/
 - `sections/home.html`：学术主页链接、教育背景、联系方式、代表论文。
 - `sections/cv.html`：简版 CV 和完整 CV 下载链接。
 - `sections/research.html`：研究兴趣、合作者、已发表论文和预印本。
-- `sections/teaching.html`：教学经历。
+- `sections/teaching.html`：按学校分组的课程和教学资料。表格标题中的校名和职务也会用于各学期课程的站内搜索。
 - `sections/talks.html`：会议报告、讨论班报告和海报展示。
 - `sections/notes.html`：讲义、读书笔记和综述材料。
 - `blog/posts.json`：博客元数据，包括标题、日期、摘要、标签及 Markdown 源文件名。

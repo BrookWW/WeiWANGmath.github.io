@@ -27,7 +27,7 @@ except ImportError as error:
 ROOT = Path(__file__).resolve().parents[1]
 BLOG = ROOT / "blog"
 BASE_URL = "https://brookww.github.io/WeiWANGmath.github.io/"
-ASSET_VERSION = "academic-blue-4"
+ASSET_VERSION = "academic-blue-5"
 
 
 class TextContent(HTMLParser):
@@ -291,7 +291,7 @@ def page(title: str, description: str, canonical: str, root: str, blog_home: str
 {body}
 <footer class="blog-footer">
   <div class="blog-shell"><p>© {max(date.fromisoformat(post['date']).year for post in read_posts())} Wei Wang</p>
-  <nav aria-label="Footer"><a href="{root}#home">Home</a><a href="{root}#cv">CV</a><a href="https://orcid.org/0000-0002-7483-4310">ORCID</a><a href="{blog_home}feed.xml">RSS</a><a href="https://github.com/BrookWW">GitHub</a><a href="mailto:wwmath166@outlook.com">Contact</a></nav></div>
+  <nav aria-label="Footer"><a href="{root}#home">Home</a><a href="{root}#cv">CV</a><a href="https://orcid.org/0000-0002-7483-4310">ORCID</a><a href="{blog_home}feed.xml">RSS</a><a href="https://github.com/BrookWW">GitHub</a><a href="{root}#contact-title">Contact</a></nav></div>
 </footer>
 <script src="{root}assets/js/site.js?v={ASSET_VERSION}" defer></script>
 {article_script}

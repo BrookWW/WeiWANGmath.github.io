@@ -88,7 +88,8 @@
             const [route, label] = sectionLabels[main.id];
             main.querySelectorAll(contentSelector).forEach((node, index) => {
                 if (!node.id) node.id = route + '-entry-' + index;
-                const value = node.textContent.replace(/\s+/g, ' ').trim();
+                const caption = node.closest('table')?.caption?.textContent;
+                const value = [caption, node.textContent].filter(Boolean).join(' · ').replace(/\s+/g, ' ').trim();
                 const references = [...node.querySelectorAll('a[href*="doi.org/"], a[href*="arxiv.org/"]')]
                     .map(link => link.getAttribute('href')).join(' ');
                 if (value) items.push({ id: node.id, label, value, references });
