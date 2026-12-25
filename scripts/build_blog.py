@@ -27,7 +27,7 @@ except ImportError as error:
 ROOT = Path(__file__).resolve().parents[1]
 BLOG = ROOT / "blog"
 BASE_URL = "https://brookww.github.io/WeiWANGmath.github.io/"
-ASSET_VERSION = "academic-blue-3"
+ASSET_VERSION = "academic-blue-4"
 
 
 class TextContent(HTMLParser):
